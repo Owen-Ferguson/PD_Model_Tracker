@@ -12,13 +12,18 @@
   <header class="page-header">
     <div class="page-width header-content">
       <span class="site-name">PD Model Tracker</span>
-      <a href="#methods">Methods <span aria-hidden="true">↓</span></a>
+      <div class="header-actions">
+        <a href="#methods">Methods</a>
+        <button id="theme-toggle" type="button" role="switch" aria-checked="false">
+          <span class="switch-track" aria-hidden="true"></span> Dark mode
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="page-width">
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Parkinson’s disease<br class="desktop-break"> model use over time</h1>
+      <h1 id="page-title">Parkinson’s disease model use over time</h1>
       <p>Explore PubMed publication trends for mouse, rat and <i>in vitro</i> research.</p>
     </section>
 
@@ -64,6 +69,7 @@
             <select id="metric">
               <option value="count">Count</option>
               <option value="share">Share</option>
+              <option value="cumulative">Cumulative</option>
             </select>
           </label>
         </div>
@@ -83,7 +89,7 @@
 
     <section class="methods" id="methods" aria-labelledby="methods-heading">
       <h2 id="methods-heading">Methods</h2>
-      <p>This tracker adapts the three PubMed searches reported for Figure 1B of Marshall et al. (2023). The chart shows individual publication years and the totals sum the annual search counts for the selected years.</p>
+      <p>This tracker adapts the three PubMed searches reported for Figure 1B of Marshall et al. (2023). Cumulative counts add the annual search counts from the first selected year through the displayed year.</p>
       <p>Each share uses the sum of the three search counts as its denominator. A record can match multiple categories. Search matches are an approximate measure of model use.</p>
       <p><a href="https://doi.org/10.1177/02611929231157756">Marshall et al. (2023), Figure 1B</a></p>
       <details id="query-details" hidden>

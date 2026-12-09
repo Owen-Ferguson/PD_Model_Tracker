@@ -1,6 +1,6 @@
 # PD Model Tracker
 
-Explore PubMed publication trends for mouse, rat, and in vitro models in Parkinson’s disease research. Pick a year range to compare totals, or play the bar chart year by year and download the animation in a browser that supports canvas recording.
+Explore PubMed publication trends for mouse, rat, and in vitro models in Parkinson’s disease research. Pick a year range, then play or export the annual counts, annual shares, or cumulative counts. The cumulative view starts at the first selected year. Video exports use the selected measure and light or dark theme.
 
 The included data snapshot covers 1990–2025. To run the site locally, start `python -m http.server 8000` from the repository root and open <http://localhost:8000>. For GitHub Pages, serve the root of the publishing branch. The site uses static files and the committed data snapshot.
 
