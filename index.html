@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore PubMed publication trends for mouse, rat and in vitro research in Parkinson’s disease.">
+  <title>PD Model Tracker</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-width header-content">
+      <span class="site-name">PD Model Tracker</span>
+      <a href="#methods">Methods <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Parkinson’s disease<br class="desktop-break"> model use over time</h1>
+      <p>Explore PubMed publication trends for mouse, rat and <i>in vitro</i> research.</p>
+    </section>
+
+    <p id="data-status" class="notice" role="status">Loading PubMed counts…</p>
+
+    <div id="dashboard" hidden>
+      <section class="filters" aria-labelledby="range-heading">
+        <div>
+          <h2 id="range-heading">Publication years</h2>
+          <p id="data-date"></p>
+        </div>
+        <div class="year-fields">
+          <label>From <select id="start-year"></select></label>
+          <label>To <select id="end-year"></select></label>
+        </div>
+      </section>
+
+      <section class="summary" aria-label="Search matches in selected years">
+        <article class="summary-card mouse">
+          <h2><span class="category-dot"></span> Mouse</h2>
+          <div class="card-data"><strong id="mouse-count">0</strong><span id="mouse-share">0%</span></div>
+          <p>search matches in range</p>
+        </article>
+        <article class="summary-card rat">
+          <h2><span class="category-dot"></span> Rat</h2>
+          <div class="card-data"><strong id="rat-count">0</strong><span id="rat-share">0%</span></div>
+          <p>search matches in range</p>
+        </article>
+        <article class="summary-card inVitro">
+          <h2><span class="category-dot"></span> <i>In vitro</i></h2>
+          <div class="card-data"><strong id="inVitro-count">0</strong><span id="inVitro-share">0%</span></div>
+          <p>search matches in range</p>
+        </article>
+      </section>
+
+      <section class="race-panel" aria-labelledby="race-heading">
+        <div class="race-header">
+          <div>
+            <h2 id="race-heading">Publication race</h2>
+            <p id="metric-help">Search matches per publication year</p>
+          </div>
+          <label class="metric-field" for="metric">Measure
+            <select id="metric">
+              <option value="count">Count</option>
+              <option value="share">Share</option>
+            </select>
+          </label>
+        </div>
+        <canvas id="race-chart" role="img" aria-label="Annual publication search matches"></canvas>
+        <div class="playback">
+          <button id="play" type="button" class="primary">Play</button>
+          <div class="timeline">
+            <label class="sr-only" for="scrub">Publication year</label>
+            <input id="scrub" type="range" step="1">
+            <div class="timeline-labels" aria-hidden="true"><span id="timeline-start"></span><span id="timeline-end"></span></div>
+          </div>
+          <button id="download" class="secondary" type="button">Download video</button>
+        </div>
+        <p id="playback-status" class="playback-status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="methods" id="methods" aria-labelledby="methods-heading">
+      <h2 id="methods-heading">Methods</h2>
+      <p>This tracker adapts the three PubMed searches reported for Figure 1B of Marshall et al. (2023). The chart shows individual publication years and the totals sum the annual search counts for the selected years.</p>
+      <p>Each share uses the sum of the three search counts as its denominator. A record can match multiple categories. Search matches are an approximate measure of model use.</p>
+      <p><a href="https://doi.org/10.1177/02611929231157756">Marshall et al. (2023), Figure 1B</a></p>
+      <details id="query-details" hidden>
+        <summary>PubMed search queries</summary>
+        <dl id="queries"></dl>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

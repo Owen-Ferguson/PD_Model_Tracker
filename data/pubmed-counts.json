@@ -1,0 +1,226 @@
+{
+  "fetchedAt": "2026-12-09",
+  "queries": {
+    "mouse": "\"Parkinson Disease\"[MeSH Terms] AND mouse",
+    "rat": "\"Parkinson Disease\"[MeSH Terms] AND rat",
+    "inVitro": "\"Parkinson Disease\"[MeSH Terms] AND in vitro"
+  },
+  "years": [
+    {
+      "year": 1990,
+      "mouse": 19,
+      "rat": 49,
+      "inVitro": 11
+    },
+    {
+      "year": 1991,
+      "mouse": 19,
+      "rat": 29,
+      "inVitro": 5
+    },
+    {
+      "year": 1992,
+      "mouse": 9,
+      "rat": 32,
+      "inVitro": 12
+    },
+    {
+      "year": 1993,
+      "mouse": 9,
+      "rat": 49,
+      "inVitro": 18
+    },
+    {
+      "year": 1994,
+      "mouse": 11,
+      "rat": 42,
+      "inVitro": 16
+    },
+    {
+      "year": 1995,
+      "mouse": 12,
+      "rat": 62,
+      "inVitro": 21
+    },
+    {
+      "year": 1996,
+      "mouse": 16,
+      "rat": 50,
+      "inVitro": 22
+    },
+    {
+      "year": 1997,
+      "mouse": 17,
+      "rat": 56,
+      "inVitro": 27
+    },
+    {
+      "year": 1998,
+      "mouse": 24,
+      "rat": 64,
+      "inVitro": 29
+    },
+    {
+      "year": 1999,
+      "mouse": 33,
+      "rat": 68,
+      "inVitro": 46
+    },
+    {
+      "year": 2000,
+      "mouse": 46,
+      "rat": 103,
+      "inVitro": 45
+    },
+    {
+      "year": 2001,
+      "mouse": 42,
+      "rat": 101,
+      "inVitro": 51
+    },
+    {
+      "year": 2002,
+      "mouse": 58,
+      "rat": 120,
+      "inVitro": 59
+    },
+    {
+      "year": 2003,
+      "mouse": 79,
+      "rat": 112,
+      "inVitro": 55
+    },
+    {
+      "year": 2004,
+      "mouse": 75,
+      "rat": 133,
+      "inVitro": 60
+    },
+    {
+      "year": 2005,
+      "mouse": 105,
+      "rat": 127,
+      "inVitro": 93
+    },
+    {
+      "year": 2006,
+      "mouse": 104,
+      "rat": 141,
+      "inVitro": 86
+    },
+    {
+      "year": 2007,
+      "mouse": 114,
+      "rat": 148,
+      "inVitro": 86
+    },
+    {
+      "year": 2008,
+      "mouse": 137,
+      "rat": 166,
+      "inVitro": 99
+    },
+    {
+      "year": 2009,
+      "mouse": 176,
+      "rat": 161,
+      "inVitro": 106
+    },
+    {
+      "year": 2010,
+      "mouse": 204,
+      "rat": 173,
+      "inVitro": 100
+    },
+    {
+      "year": 2011,
+      "mouse": 219,
+      "rat": 189,
+      "inVitro": 107
+    },
+    {
+      "year": 2012,
+      "mouse": 245,
+      "rat": 190,
+      "inVitro": 130
+    },
+    {
+      "year": 2013,
+      "mouse": 229,
+      "rat": 197,
+      "inVitro": 131
+    },
+    {
+      "year": 2014,
+      "mouse": 256,
+      "rat": 218,
+      "inVitro": 150
+    },
+    {
+      "year": 2015,
+      "mouse": 235,
+      "rat": 231,
+      "inVitro": 136
+    },
+    {
+      "year": 2016,
+      "mouse": 308,
+      "rat": 233,
+      "inVitro": 154
+    },
+    {
+      "year": 2017,
+      "mouse": 305,
+      "rat": 214,
+      "inVitro": 179
+    },
+    {
+      "year": 2018,
+      "mouse": 337,
+      "rat": 206,
+      "inVitro": 194
+    },
+    {
+      "year": 2019,
+      "mouse": 387,
+      "rat": 240,
+      "inVitro": 218
+    },
+    {
+      "year": 2020,
+      "mouse": 423,
+      "rat": 251,
+      "inVitro": 232
+    },
+    {
+      "year": 2021,
+      "mouse": 440,
+      "rat": 211,
+      "inVitro": 218
+    },
+    {
+      "year": 2022,
+      "mouse": 508,
+      "rat": 258,
+      "inVitro": 291
+    },
+    {
+      "year": 2023,
+      "mouse": 548,
+      "rat": 281,
+      "inVitro": 301
+    },
+    {
+      "year": 2024,
+      "mouse": 562,
+      "rat": 239,
+      "inVitro": 311
+    },
+    {
+      "year": 2025,
+      "mouse": 626,
+      "rat": 226,
+      "inVitro": 307
+    }
+  ]
+}
