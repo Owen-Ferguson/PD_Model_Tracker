@@ -1,14 +1,45 @@
 "use strict";
 
-const categories = [
-  { key: "mouse", label: "Mouse", color: "--mouse" },
-  { key: "rat", label: "Rat", color: "--rat" },
-  { key: "inVitro", label: "In vitro", color: "--in-vitro" },
-];
+const views = {
+  original: {
+    source: "./data/pubmed-counts.json",
+    title: "Parkinson’s disease model use over time",
+    credit: "PubMed · Adapted from Marshall et al. (2023), Figure 1B",
+    methods: "This view adapts the three PubMed searches reported for Figure 1B of Marshall et al. (2023).",
+    categories: [
+      { key: "mouse", label: "Mouse", color: "--mouse" },
+      { key: "rat", label: "Rat", color: "--rat" },
+      { key: "inVitro", label: "In vitro", color: "--in-vitro", italic: true },
+    ],
+  },
+  "human-rodent": {
+    source: "./data/expanded-counts.json",
+    title: "Parkinson’s disease research: human vs. rodent",
+    description: "Compare human post-mortem, clinical trial and hiPSC publications with mouse and rat publications.",
+    credit: "PubMed · Human and rodent searches can overlap",
+    methods: "The human query combines human post-mortem studies, clinical trials and hiPSC research. The rodent query combines mouse and rat. PubMed counts a matching record once per group, and a record can match both groups.",
+    categories: [
+      { key: "human", label: "Human", color: "--mouse" },
+      { key: "rodent", label: "Rodent", color: "--rat" },
+    ],
+  },
+  "stem-cell": {
+    source: "./data/expanded-counts.json",
+    title: "Parkinson’s disease stem cell models over time",
+    description: "Compare PubMed publication trends for hiPSCs, organoids and assembloids.",
+    credit: "PubMed · hiPSC, organoid and assembloid searches can overlap",
+    methods: "The hiPSC search combines explicit human iPSC terms with human-indexed iPSC records. The organoid and assembloid searches use their own terms and do not require an hiPSC match. One paper can appear in multiple series.",
+    categories: [
+      { key: "hipsc", label: "hiPSC", color: "--mouse" },
+      { key: "organoid", label: "Organoid", color: "--rat" },
+      { key: "assembloid", label: "Assembloid", color: "--in-vitro" },
+    ],
+  },
+};
 const chartFont = '"Times New Roman", "Liberation Serif", serif';
 const measures = {
   count: { label: "PubMed search matches", help: "Search matches per publication year" },
-  share: { label: "Share of search matches", help: "Share of the three search counts per publication year" },
+  share: { label: "Share of search matches", help: "Share of the displayed search counts per publication year" },
   cumulative: { label: "Cumulative PubMed search matches", help: "Running total from the first selected year" },
 };
 const lookup = (id) => document.getElementById(id);
@@ -19,6 +50,7 @@ const animationDuration = 510;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const dashboard = lookup("dashboard");
+const viewSelect = lookup("model-view");
 const startSelect = lookup("start-year");
 const endSelect = lookup("end-year");
 const metricSelect = lookup("metric");
@@ -28,8 +60,12 @@ const scrub = lookup("scrub");
 const downloadButton = lookup("download");
 const themeToggle = lookup("theme-toggle");
 const status = lookup("playback-status");
-const controls = [startSelect, endSelect, metricSelect, playButton, scrub];
+const controls = [viewSelect, startSelect, endSelect, metricSelect, playButton, scrub];
+const snapshotRequests = new Map();
+const originalDescription = lookup("intro-description").innerHTML;
 
+let activeView = "original";
+let categories = views.original.categories;
 let rows = [];
 let chartRows = [];
 let firstIndex = 0;
@@ -96,7 +132,7 @@ function getChartLayout(row, metric, maximum) {
 function updateSeries() {
   chartRows = rows.slice(firstIndex, lastIndex + 1);
   if (metricSelect.value === "cumulative") {
-    const running = { mouse: 0, rat: 0, inVitro: 0 };
+    const running = Object.fromEntries(categories.map(({ key }) => [key, 0]));
     chartRows = chartRows.map((row) => {
       for (const { key } of categories) running[key] += row[key];
       return { year: row.year, ...running };
@@ -140,9 +176,9 @@ function drawFrame(canvas, width, height, year, metric, scale, layout, {
   ctx.fillText(measures[metric].label, side, showCredit ? 62 : 37);
   if (showCredit) {
     ctx.font = `bold 22px ${chartFont}`;
-    ctx.fillText("Parkinson’s disease model use over time", side, 35);
+    ctx.fillText(views[activeView].title, side, 35);
     ctx.font = `13px ${chartFont}`;
-    ctx.fillText("PubMed · Adapted from Marshall et al. (2023), Figure 1B", side, height - 12);
+    ctx.fillText(views[activeView].credit, side, height - 12);
   }
   ctx.textAlign = "right";
   const yearLabel = metric === "cumulative" && startYear !== year ? `${startYear}–${year}` : String(year);
@@ -232,7 +268,7 @@ function updateRange() {
   lookup("timeline-end").textContent = end;
   updateSeries();
 
-  const totals = { mouse: 0, rat: 0, inVitro: 0 };
+  const totals = Object.fromEntries(categories.map(({ key }) => [key, 0]));
   for (const row of rows.slice(firstIndex, lastIndex + 1)) {
     for (const { key } of categories) totals[key] += row[key];
   }
@@ -368,7 +404,8 @@ downloadButton.addEventListener("click", async () => {
     const link = document.createElement("a");
     link.href = url;
     const extension = video.type.startsWith("video/mp4") ? "mp4" : "webm";
-    link.download = `pd-model-tracker-${metric}-${selectedRows[0].year}-${selectedRows.at(-1).year}.${extension}`;
+    const viewSuffix = activeView === "original" ? "" : `-${activeView}`;
+    link.download = `pd-model-tracker${viewSuffix}-${metric}-${selectedRows[0].year}-${selectedRows.at(-1).year}.${extension}`;
     document.body.append(link);
     link.click();
     link.remove();
@@ -388,6 +425,7 @@ downloadButton.addEventListener("click", async () => {
 
 function showQueries(queries) {
   const list = lookup("queries");
+  list.replaceChildren();
   for (const { key, label } of categories) {
     if (!queries?.[key]) continue;
     const term = document.createElement("dt");
@@ -401,33 +439,98 @@ function showQueries(queries) {
   lookup("query-details").hidden = !list.childElementCount;
 }
 
+function loadSnapshot(source) {
+  if (!snapshotRequests.has(source)) {
+    snapshotRequests.set(source, fetch(source).then((response) => {
+      if (!response.ok) throw new Error(`PubMed data HTTP ${response.status}`);
+      return response.json();
+    }).catch((error) => {
+      snapshotRequests.delete(source);
+      throw error;
+    }));
+  }
+  return snapshotRequests.get(source);
+}
+
+function showSummaryCards() {
+  const summary = lookup("model-summary");
+  const template = lookup("summary-card-template");
+  summary.style.setProperty("--series-count", categories.length);
+  summary.replaceChildren(...categories.map(({ key, label, color, italic }) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.style.setProperty("--category", `var(${color})`);
+    const name = card.querySelector(".category-name");
+    name.textContent = label;
+    if (italic) name.style.fontStyle = "italic";
+    card.querySelector(".card-data strong").id = `${key}-count`;
+    card.querySelector(".card-data span").id = `${key}-share`;
+    return card;
+  }));
+}
+
+async function showView(view, startYear = 1990, endYear = Infinity) {
+  const definition = views[view];
+  const snapshot = await loadSnapshot(definition.source);
+  if (!Array.isArray(snapshot.years) || !snapshot.years.length) throw new Error("Missing annual data");
+  const nextRows = snapshot.years.slice().sort((a, b) => a.year - b.year);
+  if (nextRows.some((row, index) => !Number.isInteger(row.year)
+    || (index > 0 && row.year !== nextRows[index - 1].year + 1)
+    || definition.categories.some(({ key }) => !Number.isSafeInteger(row[key]) || row[key] < 0))) {
+    throw new Error("Invalid annual data");
+  }
+
+  activeView = view;
+  categories = definition.categories;
+  applyTheme(darkMode);
+  rows = nextRows;
+  startSelect.replaceChildren(...rows.map(({ year }) => new Option(year, year)));
+  endSelect.replaceChildren(...rows.map(({ year }) => new Option(year, year)));
+  const startIndex = rows.findIndex(({ year }) => year >= startYear);
+  firstIndex = startIndex < 0 ? rows.length - 1 : startIndex;
+  lastIndex = Math.max(firstIndex, rows.findLastIndex(({ year }) => year <= endYear));
+  currentIndex = metricSelect.value === "cumulative" ? lastIndex : firstIndex;
+  currentLayout = undefined;
+
+  const fetchedAt = snapshot.fetchedAt && new Date(snapshot.fetchedAt);
+  lookup("data-date").textContent = fetchedAt && !Number.isNaN(fetchedAt.getTime())
+    ? `PubMed snapshot ${new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(fetchedAt)}`
+    : "";
+  const description = lookup("intro-description");
+  if (definition.description) description.textContent = definition.description;
+  else description.innerHTML = originalDescription;
+  lookup("view-methods").textContent = definition.methods;
+  lookup("original-citation").hidden = view !== "original";
+  showQueries(snapshot.queries);
+  showSummaryCards();
+}
+
+viewSelect.addEventListener("change", async () => {
+  stopPlayback();
+  const viewStatus = lookup("view-status");
+  const selected = viewSelect.value;
+  const previouslyDisabled = downloadButton.disabled;
+  const startYear = Number(startSelect.value);
+  const endYear = Number(endSelect.value);
+  [...controls, downloadButton].forEach((control) => { control.disabled = true; });
+  viewStatus.textContent = "";
+  try {
+    await showView(selected, startYear, endYear);
+  } catch (error) {
+    console.error(error);
+    viewSelect.value = activeView;
+    viewStatus.textContent = "This view is currently unavailable.";
+  } finally {
+    controls.forEach((control) => { control.disabled = false; });
+    downloadButton.disabled = previouslyDisabled;
+    updateRange();
+  }
+});
+
 async function initialize() {
   const dataStatus = lookup("data-status");
   try {
-    const response = await fetch("./data/pubmed-counts.json");
-    if (!response.ok) throw new Error(`PubMed data HTTP ${response.status}`);
-    const snapshot = await response.json();
-    if (!Array.isArray(snapshot.years) || !snapshot.years.length) throw new Error("Missing annual data");
-    rows = snapshot.years.slice().sort((a, b) => a.year - b.year);
-    if (rows.some((row, index) => !Number.isInteger(row.year)
-      || (index > 0 && row.year !== rows[index - 1].year + 1)
-      || categories.some(({ key }) => !Number.isSafeInteger(row[key]) || row[key] < 0))) {
-      throw new Error("Invalid annual data");
-    }
-
-    for (const { year } of rows) {
-      startSelect.add(new Option(year, year));
-      endSelect.add(new Option(year, year));
-    }
-    const firstModern = rows.findIndex(({ year }) => year >= 1990);
-    firstIndex = Math.max(0, firstModern);
-    lastIndex = rows.length - 1;
-    currentIndex = firstIndex;
-    const fetchedAt = snapshot.fetchedAt && new Date(snapshot.fetchedAt);
-    if (fetchedAt && !Number.isNaN(fetchedAt.getTime())) {
-      lookup("data-date").textContent = `PubMed snapshot ${new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(fetchedAt)}`;
-    }
-    showQueries(snapshot.queries);
+    await showView("original");
+    viewSelect.value = activeView;
     const videoSupported = Boolean(supportedVideoType());
     downloadButton.disabled = !videoSupported;
     if (!videoSupported) status.textContent = "Video download is unavailable in this browser.";

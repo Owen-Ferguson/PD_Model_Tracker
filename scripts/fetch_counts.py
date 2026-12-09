@@ -16,7 +16,18 @@ ENDPOINT = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PD = '"Parkinson Disease"[MeSH Terms]'
 QUERIES = {key: f"{PD} AND {term}" for key, term in
            (("mouse", "mouse"), ("rat", "rat"), ("inVitro", "in vitro"))}
-OUTPUT = Path(__file__).resolve().parents[1] / "data" / "pubmed-counts.json"
+IPSC = '("Induced Pluripotent Stem Cells"[mh] OR ipsc*[tiab] OR "induced pluripotent stem cell*"[tiab])'
+HIPSC = f'(hipsc*[tiab] OR "human induced pluripotent stem cell*"[tiab] OR ("Humans"[mh] AND {IPSC}))'
+HUMAN_POST_MORTEM = '("Humans"[mh] AND ("Autopsy"[mh] OR postmortem[tiab] OR "post mortem"[tiab]))'
+CLINICAL_TRIAL = '"Clinical Trial"[pt]'
+EXPANDED_QUERIES = {
+    "human": f"{PD} AND ({HUMAN_POST_MORTEM} OR {CLINICAL_TRIAL} OR {HIPSC})",
+    "rodent": f"{PD} AND (mouse OR rat)",
+    "hipsc": f"{PD} AND {HIPSC}",
+    "organoid": f'{PD} AND ("Organoids"[mh] OR organoid*[tiab])',
+    "assembloid": f"{PD} AND assembloid*[tiab]",
+}
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 REQUEST_LOCK = threading.Lock()
 NEXT_REQUEST = 0.0
 
@@ -59,32 +70,35 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", type=int, default=1990)
     parser.add_argument("--end", type=int, default=now.year - 1)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--expanded", action="store_true", help="Fetch the two additional comparison views.")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not 1800 <= args.start <= args.end <= now.year:
         parser.error("Choose an ascending publication year range ending by the current year.")
 
+    queries = EXPANDED_QUERIES if args.expanded else QUERIES
+    output = args.output or DATA_DIR / ("expanded-counts.json" if args.expanded else "pubmed-counts.json")
     years = {year: {"year": year} for year in range(args.start, args.end + 1)}
     with ThreadPoolExecutor(max_workers=6) as pool:
         requests = {
             (year, key): pool.submit(count_publications, query, year)
-            for year in years for key, query in QUERIES.items()
+            for year in years for key, query in queries.items()
         }
         for (year, key), request in requests.items():
             years[year][key] = request.result()
-            if key == "inVitro" and (year == args.end or year % 5 == 4):
+            if len(years[year]) == len(queries) + 1 and (year == args.end or year % 5 == 4):
                 print(f"Retrieved through {year}", flush=True)
 
     snapshot = {
         "fetchedAt": now.date().isoformat(),
-        "queries": QUERIES,
+        "queries": queries,
         "years": list(years.values()),
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = args.output.with_suffix(".tmp")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output.with_suffix(".tmp")
     temporary.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
-    temporary.replace(args.output)
-    print(f"Wrote {len(years)} years to {args.output}")
+    temporary.replace(output)
+    print(f"Wrote {len(years)} years to {output}")
 
 
 if __name__ == "__main__":

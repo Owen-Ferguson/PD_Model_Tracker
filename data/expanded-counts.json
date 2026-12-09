@@ -1,0 +1,300 @@
+{
+  "fetchedAt": "2026-12-09",
+  "queries": {
+    "human": "\"Parkinson Disease\"[MeSH Terms] AND ((\"Humans\"[mh] AND (\"Autopsy\"[mh] OR postmortem[tiab] OR \"post mortem\"[tiab])) OR \"Clinical Trial\"[pt] OR (hipsc*[tiab] OR \"human induced pluripotent stem cell*\"[tiab] OR (\"Humans\"[mh] AND (\"Induced Pluripotent Stem Cells\"[mh] OR ipsc*[tiab] OR \"induced pluripotent stem cell*\"[tiab]))))",
+    "rodent": "\"Parkinson Disease\"[MeSH Terms] AND (mouse OR rat)",
+    "hipsc": "\"Parkinson Disease\"[MeSH Terms] AND (hipsc*[tiab] OR \"human induced pluripotent stem cell*\"[tiab] OR (\"Humans\"[mh] AND (\"Induced Pluripotent Stem Cells\"[mh] OR ipsc*[tiab] OR \"induced pluripotent stem cell*\"[tiab])))",
+    "organoid": "\"Parkinson Disease\"[MeSH Terms] AND (\"Organoids\"[mh] OR organoid*[tiab])",
+    "assembloid": "\"Parkinson Disease\"[MeSH Terms] AND assembloid*[tiab]"
+  },
+  "years": [
+    {
+      "year": 1990,
+      "human": 64,
+      "rodent": 61,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1991,
+      "human": 79,
+      "rodent": 46,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1992,
+      "human": 51,
+      "rodent": 38,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1993,
+      "human": 65,
+      "rodent": 55,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1994,
+      "human": 82,
+      "rodent": 49,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1995,
+      "human": 126,
+      "rodent": 70,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1996,
+      "human": 142,
+      "rodent": 59,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1997,
+      "human": 146,
+      "rodent": 69,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1998,
+      "human": 154,
+      "rodent": 81,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 1999,
+      "human": 144,
+      "rodent": 94,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2000,
+      "human": 144,
+      "rodent": 131,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2001,
+      "human": 132,
+      "rodent": 129,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2002,
+      "human": 159,
+      "rodent": 160,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2003,
+      "human": 193,
+      "rodent": 168,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2004,
+      "human": 192,
+      "rodent": 183,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2005,
+      "human": 234,
+      "rodent": 204,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2006,
+      "human": 250,
+      "rodent": 223,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2007,
+      "human": 223,
+      "rodent": 233,
+      "hipsc": 0,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2008,
+      "human": 223,
+      "rodent": 271,
+      "hipsc": 1,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2009,
+      "human": 257,
+      "rodent": 305,
+      "hipsc": 9,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2010,
+      "human": 246,
+      "rodent": 337,
+      "hipsc": 10,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2011,
+      "human": 281,
+      "rodent": 353,
+      "hipsc": 17,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2012,
+      "human": 318,
+      "rodent": 391,
+      "hipsc": 28,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2013,
+      "human": 306,
+      "rodent": 386,
+      "hipsc": 26,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2014,
+      "human": 302,
+      "rodent": 425,
+      "hipsc": 24,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2015,
+      "human": 287,
+      "rodent": 424,
+      "hipsc": 27,
+      "organoid": 0,
+      "assembloid": 0
+    },
+    {
+      "year": 2016,
+      "human": 296,
+      "rodent": 504,
+      "hipsc": 46,
+      "organoid": 2,
+      "assembloid": 0
+    },
+    {
+      "year": 2017,
+      "human": 314,
+      "rodent": 475,
+      "hipsc": 55,
+      "organoid": 2,
+      "assembloid": 0
+    },
+    {
+      "year": 2018,
+      "human": 319,
+      "rodent": 492,
+      "hipsc": 63,
+      "organoid": 3,
+      "assembloid": 0
+    },
+    {
+      "year": 2019,
+      "human": 361,
+      "rodent": 574,
+      "hipsc": 88,
+      "organoid": 5,
+      "assembloid": 0
+    },
+    {
+      "year": 2020,
+      "human": 338,
+      "rodent": 621,
+      "hipsc": 84,
+      "organoid": 13,
+      "assembloid": 0
+    },
+    {
+      "year": 2021,
+      "human": 329,
+      "rodent": 605,
+      "hipsc": 66,
+      "organoid": 19,
+      "assembloid": 0
+    },
+    {
+      "year": 2022,
+      "human": 304,
+      "rodent": 727,
+      "hipsc": 59,
+      "organoid": 14,
+      "assembloid": 0
+    },
+    {
+      "year": 2023,
+      "human": 293,
+      "rodent": 781,
+      "hipsc": 78,
+      "organoid": 18,
+      "assembloid": 1
+    },
+    {
+      "year": 2024,
+      "human": 323,
+      "rodent": 759,
+      "hipsc": 83,
+      "organoid": 18,
+      "assembloid": 1
+    },
+    {
+      "year": 2025,
+      "human": 343,
+      "rodent": 808,
+      "hipsc": 71,
+      "organoid": 23,
+      "assembloid": 3
+    }
+  ]
+}
