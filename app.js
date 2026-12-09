@@ -111,7 +111,7 @@ function updateSeries() {
 }
 
 function drawFrame(canvas, width, height, year, metric, scale, layout, {
-  previous = layout, progress = 1, pixelRatio = 1, showCredit = false, colors = palette,
+  previous = layout, progress = 1, pixelRatio = 1, showCredit = false, colors = palette, startYear = year,
 } = {}) {
   const ctx = canvas.getContext("2d");
   if (canvas.width !== Math.round(width * pixelRatio) || canvas.height !== Math.round(height * pixelRatio)) {
@@ -145,8 +145,9 @@ function drawFrame(canvas, width, height, year, metric, scale, layout, {
     ctx.fillText("PubMed · Adapted from Marshall et al. (2023), Figure 1B", side, height - 12);
   }
   ctx.textAlign = "right";
-  ctx.font = `${compact ? 28 : 40}px ${chartFont}`;
-  ctx.fillText(String(year), width - side, 38);
+  const yearLabel = metric === "cumulative" && startYear !== year ? `${startYear}–${year}` : String(year);
+  ctx.font = `${compact ? 23 : 34}px ${chartFont}`;
+  ctx.fillText(yearLabel, width - side, compact ? 20 : 38);
 
   const ticks = compact ? 2 : 4;
   ctx.font = `${fontSize - 1}px ${chartFont}`;
@@ -191,7 +192,8 @@ function showYear(index, animate = false) {
 
   scrub.value = row.year;
   scrub.setAttribute("aria-valuetext", String(row.year));
-  chart.setAttribute("aria-label", `${row.year}. ${layout.map(({ label, value }) => `${label}: ${formatValue(value, metric)}`).join(". ")}.`);
+  const period = metric === "cumulative" ? `${chartRows[0].year} through ${row.year}` : row.year;
+  chart.setAttribute("aria-label", `${period}. ${layout.map(({ label, value }) => `${label}: ${formatValue(value, metric)}`).join(". ")}.`);
   chart.setAttribute("aria-description", measures[metric].help);
   currentLayout = layout;
 
@@ -204,6 +206,7 @@ function showYear(index, animate = false) {
       previous: previousLayout ?? layout,
       progress: eased,
       pixelRatio: window.devicePixelRatio || 1,
+      startYear: chartRows[0].year,
     });
     if (progress < 1) frame = requestAnimationFrame(render);
   }
@@ -246,7 +249,7 @@ startSelect.addEventListener("change", () => {
   stopPlayback();
   firstIndex = rows.findIndex(({ year }) => year === Number(startSelect.value));
   lastIndex = Math.max(firstIndex, lastIndex);
-  currentIndex = firstIndex;
+  currentIndex = metricSelect.value === "cumulative" ? lastIndex : firstIndex;
   updateRange();
 });
 
@@ -254,14 +257,15 @@ endSelect.addEventListener("change", () => {
   stopPlayback();
   lastIndex = rows.findIndex(({ year }) => year === Number(endSelect.value));
   firstIndex = Math.min(firstIndex, lastIndex);
-  currentIndex = firstIndex;
+  currentIndex = metricSelect.value === "cumulative" ? lastIndex : firstIndex;
   updateRange();
 });
 
 metricSelect.addEventListener("change", () => {
+  stopPlayback();
   lookup("metric-help").textContent = measures[metricSelect.value].help;
   updateSeries();
-  showYear(currentIndex);
+  showYear(metricSelect.value === "cumulative" ? lastIndex : currentIndex);
 });
 
 scrub.addEventListener("input", () => {
@@ -293,6 +297,7 @@ function supportedVideoType() {
 function drawVideo(canvas, metric, scale, selectedRows, colors) {
   const width = 1280;
   const height = 520;
+  const startYear = selectedRows[0].year;
   const layouts = selectedRows.map((row) => getChartLayout(row, metric, scale));
   const start = performance.now();
   drawFrame(canvas, width, height, selectedRows[0].year, metric, scale, layouts[0], { showCredit: true, colors });
@@ -308,6 +313,7 @@ function drawVideo(canvas, metric, scale, selectedRows, colors) {
           progress: 1 - (1 - progress) ** 3,
           showCredit: true,
           colors,
+          startYear,
         });
         if (elapsed < selectedRows.length * yearDuration) {
           requestAnimationFrame(render);
